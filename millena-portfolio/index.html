@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millena Inocêncio — Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: uma exposição individual — calorosa, confiante, com respiro.
+IDEA: a parede de uma galeria pintada em azul-cobalto, com as telas penduradas e etiquetas de obra.
+PICTURE: colagem de três pinturas inclinadas, como recém-penduradas, ocupando metade da primeira tela.
+COLOUR and TYPE: cobalto profundo dominante, laranja fauvista de acento, verde-água de apoio; Fraunces itálico para o nome, Manrope no texto.
+LAYOUT: nome grande à esquerda, colagem à direita; séries em bandas inteiras, galeria em colunas, visualizador em tela cheia.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f3efe7,#12153a);--wall:light-dark(#1f2a7a,#1a1f55);--ink:light-dark(#16182e,#f2eee6);
+--soft:light-dark(#4b4e66,#b9bbd6);--acc:#ef6a2a;--sup:light-dark(#127a72,#5fd0c3);--card:light-dark(#fff,#1d225c);--line:light-dark(#d9d3c6,#2c3272)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav .mark{font:italic 600 20px/1 Fraunces,serif;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;font-size:14px;font-weight:500;color:var(--soft);padding:10px 0}
+nav a.l:hover,nav a.l:focus-visible{color:var(--acc)}
+/* hero */
+.hero{background:var(--wall);color:#f4f0e8;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(78vh,720px)}
+.hero h1{font:italic 400 clamp(52px,8vw,108px)/.95 Fraunces,serif;margin:0 0 22px;text-wrap:balance}
+.hero h1 b{font-weight:600;display:block;color:var(--acc)}
+.hero p{font-size:17px;max-width:34em;color:#d6d8f0;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--acc);color:#1a0d05;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible,button:focus-visible,.tile:focus-visible{outline:3px solid var(--sup);outline-offset:3px}
+.collage{position:relative;aspect-ratio:1/1;max-width:600px;justify-self:center;width:100%}
+.collage img{position:absolute;width:56%;border:10px solid #f4f0e8;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);transition:transform .5s ease}
+.collage img:nth-child(1){left:0;top:6%;transform:rotate(-6deg)}
+.collage img:nth-child(2){right:0;top:0;transform:rotate(5deg);z-index:2}
+.collage img:nth-child(3){left:22%;bottom:0;transform:rotate(-1.5deg);z-index:3}
+.collage:hover img:nth-child(1){transform:rotate(-9deg) translate(-8px,-4px)}
+.collage:hover img:nth-child(2){transform:rotate(8deg) translate(8px,-6px)}
+.hero .dot{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5}
+/* series */
+.series-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 48px;align-items:end;margin-bottom:36px;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+.series-head h2{font:italic 500 clamp(32px,4.4vw,52px)/1.05 Fraunces,serif;margin:0;text-wrap:balance}
+.series-head h2 span{font:500 15px/1 Manrope,sans-serif;font-style:normal;color:var(--acc);display:block;margin-bottom:10px}
+.series-head p{margin:0;color:var(--soft);max-width:60ch}
+.grid{columns:3 280px;column-gap:22px}
+.tile{break-inside:avoid;margin:0 0 22px;display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:zoom-in;font:inherit}
+.tile .frame{background:var(--card);padding:10px;box-shadow:0 1px 0 var(--line),0 18px 36px -24px rgba(10,12,40,.45);overflow:hidden}
+.tile img{width:100%;height:auto;transition:transform .45s ease}
+.tile:hover img{transform:scale(1.03)}
+.cap{display:flex;justify-content:space-between;gap:12px;padding:10px 2px 0;font-size:14px}
+.cap b{font-weight:600}.cap i{font-style:normal;color:var(--soft);white-space:nowrap}
+.alt{background:light-dark(#e9e3d6,#161a48)}
+/* about */
+.about{background:var(--acc);color:#1a0d05}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.about h2{font:italic 500 clamp(34px,4.6vw,52px)/1.05 Fraunces,serif;margin:0;text-wrap:balance}
+.about p{font-size:17px;margin:0 0 14px;max-width:60ch}
+.contact{margin-top:24px;padding-top:20px;border-top:2px solid #1a0d05;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+.contact span{font-size:14px;font-weight:700;width:100%}
+.contact strong{font:italic 600 clamp(28px,3.6vw,40px)/1.1 Fraunces,serif;white-space:nowrap}
+.btn.dark{background:#1a0d05;color:#fff4ea}
+footer{background:var(--wall);color:#cfd2ee;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer .sig{font:italic 600 22px/1 Fraunces,serif;color:#f4f0e8}
+/* lightbox */
+dialog{border:0;padding:0;background:rgba(8,10,30,.94);color:#f4f0e8;width:100vw;height:100vh;max-width:none;max-height:none;margin:0}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog::backdrop{background:transparent}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px;color:#c7c9e6}
+.lb-img{display:grid;place-items:center;padding:0 64px;min-height:0}
+.lb-img img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 30px 80px -30px #000}
+.lb-cap{text-align:center;padding:14px 16px 22px}
+.lb-cap b{font:italic 500 22px/1.2 Fraunces,serif;display:block}
+.lb-cap span{color:#b9bbd6;font-size:14px}
+.ib{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.ib:hover{background:var(--acc);border-color:var(--acc)}
+.nav-l,.nav-r{position:absolute;top:50%;transform:translateY(-50%)}.nav-l{left:12px}.nav-r{right:12px}
+@media(max-width:820px){
+ .hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:12px}
+ .collage{max-width:440px}
+ .series-head,.about .wrap{grid-template-columns:1fr}
+}
+@media(max-width:600px){.lb-img{padding:0 8px}.nav-l,.nav-r{top:auto;bottom:18px;transform:none}nav a.l{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="mark" href="#inicio">Millena Inocêncio</a>
+  <a class="l" href="#pintura">Pintura digital</a>
+  <a class="l" href="#personagens">Personagens</a>
+  <a class="l" href="#desenho">Desenho</a>
+  <a class="l" href="#sobre">Sobre</a>
+  <a class="l" href="#contato">Contato</a>
+</div></nav>
+
+<header class="hero band" id="inicio">
+  <span class="dot" style="width:420px;height:420px;background:#ef6a2a;right:-120px;top:-140px"></span>
+  <span class="dot" style="width:360px;height:360px;background:#2aa89b;left:-140px;bottom:-160px"></span>
+  <div class="wrap">
+    <div>
+      <h1>Millena <b>Inocêncio</b></h1>
+      <p>Ilustração e pintura digital de cor intensa, design de personagens e desenho a grafite. Retratos em que a luz vira laranja, a sombra vira violeta e cada rosto ganha uma paleta própria.</p>
+      <a class="btn" href="#pintura">Ver as obras <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <img src="img/p05_s.jpg" alt="">
+      <img src="img/p08_s.jpg" alt="">
+      <img src="img/p12_s.jpg" alt="">
+    </div>
+  </div>
+</header>
+
+<section class="band" id="pintura"><div class="wrap">
+  <div class="series-head">
+    <h2><span>Série I</span>Pintura digital</h2>
+    <p>Trabalhos universitários desenvolvidos no estilo fauvista, tomando como base obras de artistas fauvistas famosos. Pinceladas aparentes e cores puras: pele em amarelo e vermelho, sombras em azul e roxo, fundos texturizados como tela.</p>
+  </div>
+  <div class="grid" data-s="p"></div>
+</div></section>
+
+<section class="band alt" id="personagens"><div class="wrap">
+  <div class="series-head">
+    <h2><span>Série II</span>Personagens &amp; concept art</h2>
+    <p>Personagens pintados digitalmente e design de figurino, da ilustração em estilo anime à prancha de personagem com detalhamento de roupa e acessórios.</p>
+  </div>
+  <div class="grid" data-s="c"></div>
+</div></section>
+
+<section class="band" id="desenho"><div class="wrap">
+  <div class="series-head">
+    <h2><span>Série III</span>Desenho tradicional</h2>
+    <p>Estudos no papel, a grafite e lápis de cor: linha limpa, cabelos em movimento e o cuidado com o olhar de cada personagem.</p>
+  </div>
+  <div class="grid" data-s="t"></div>
+</div></section>
+
+<section class="band about" id="sobre"><div class="wrap">
+  <h2>Cor como forma de contar quem a pessoa é.</h2>
+  <div>
+    <p>O trabalho de Millena transita entre o papel e a tela digital. No desenho, a base é a linha e a anatomia; na pintura, é a cor que conduz: contrastes ousados, texturas visíveis e um olhar afetuoso sobre cada retratado.</p>
+    <div class="contact" id="contato">
+      <span>Contato</span>
+      <strong>+55 19 98209-3894</strong>
+      <a class="btn dark" href="https://wa.me/5519982093894">Conversar no WhatsApp <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span class="sig">Millena Inocêncio</span>
+  <span>+55 19 98209-3894 · © <span id="yr"></span> · Todas as obras são de autoria de Millena Inocêncio.</span>
+</div></footer>
+
+<dialog id="lb" aria-label="Visualizar obra">
+  <div class="lb-top"><span id="lbN"></span><button class="ib" id="lbX" aria-label="Fechar">×</button></div>
+  <div class="lb-img"><img id="lbI" alt=""></div>
+  <div class="lb-cap"><b id="lbT"></b><span id="lbM"></span></div>
+  <button class="ib nav-l" id="lbP" aria-label="Anterior">‹</button>
+  <button class="ib nav-r" id="lbNx" aria-label="Próxima">›</button>
+</dialog>
+
+<script>
+{
+const works=[
+ {id:"p05",s:"p",t:"Chapéu vermelho",m:"Pintura digital"},
+ {id:"p08",s:"p",t:"Ruiva com pérolas",m:"Pintura digital"},
+ {id:"p12",s:"p",t:"Chapéu de flores",m:"Pintura digital"},
+ {id:"p11",s:"p",t:"Coque azul",m:"Pintura digital"},
+ {id:"p09",s:"p",t:"Homem de óculos e cachimbo",m:"Pintura digital"},
+ {id:"p10",s:"p",t:"Sentada, ao fim da tarde",m:"Pintura digital"},
+ {id:"p06",s:"p",t:"Olhar azul",m:"Pintura digital"},
+ {id:"p07",s:"p",t:"O bigode e o cachimbo",m:"Pintura digital"},
+ {id:"p04",s:"p",t:"Vestido azul e livro",m:"Pintura digital"},
+ {id:"p02",s:"p",t:"Retrato de chapéu",m:"Pintura digital"},
+ {id:"p01",s:"p",t:"Campo dourado",m:"Pintura digital"},
+ {id:"p03",s:"p",t:"À beira do lago",m:"Pintura digital"},
+ {id:"c1",s:"c",t:"Cabelos de água",m:"Pintura digital · personagem"},
+ {id:"c2",s:"c",t:"Adam Bishop",m:"Concept art · protagonista do jogo Magipunk: The Last Golden Line"},
+ {id:"t1",s:"t",t:"Mechas azuis",m:"Grafite e lápis de cor"},
+ {id:"t2",s:"t",t:"Suspensórios",m:"Grafite sobre papel"},
+ {id:"t3",s:"t",t:"Gola alta",m:"Grafite sobre papel"}
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll('.grid').forEach(g=>{
+  g.innerHTML=works.map((w,i)=>w.s!==g.dataset.s?'':
+  `<button class="tile" data-i="${i}" aria-label="Ampliar ${esc(w.t)}"><div class="frame"><img loading="lazy" src="img/${w.id}_s.jpg" alt="${esc(w.t)} — ${esc(w.m)}"></div><div class="cap"><b>${esc(w.t)}</b><i>${esc(w.m.split(' · ')[0])}</i></div></button>`).join('');
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+const lb=document.getElementById('lb'),I=document.getElementById('lbI');let cur=0;
+const show=i=>{cur=(i+works.length)%works.length;const w=works[cur];I.src=`img/${w.id}.jpg`;I.alt=w.t;
+ document.getElementById('lbT').textContent=w.t;document.getElementById('lbM').textContent=w.m;
+ document.getElementById('lbN').textContent=`${cur+1} / ${works.length}`;};
+document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){show(+t.dataset.i);try{lb.showModal()}catch(_){lb.setAttribute('open','')}}});
+document.getElementById('lbX').onclick=()=>lb.close();
+document.getElementById('lbP').onclick=()=>show(cur-1);
+document.getElementById('lbNx').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-img'))lb.close()});
+document.addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));x0=null});
+}
+</script>
+</body>
+</html>
